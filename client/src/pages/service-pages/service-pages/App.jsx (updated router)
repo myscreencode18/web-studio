@@ -1,0 +1,62 @@
+/**
+ * INTEGRATION FILE — App.jsx (updated with service page routes)
+ * ─────────────────────────────────────────────────────────────────
+ * Replace your existing client/src/App.jsx with this version.
+ * Adds three service page routes without touching any other logic.
+ *
+ * New routes added:
+ *   /services/web-development    → WebDevelopmentPage
+ *   /services/career-consulting  → CareerConsultingPage
+ *   /services/ai-automation      → AIAutomationPage
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Toaster } from 'react-hot-toast'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import CustomCursor from '@/components/ui/CustomCursor'
+import ScanLine from '@/components/ui/ScanLine'
+import ScrollToTop from '@/components/ui/ScrollToTop'
+
+// Existing page
+import HomePage from '@/pages/HomePage'
+
+// ── NEW: Service pages (add these three imports) ──────────────────
+import WebDevelopmentPage from '@/pages/services/WebDevelopmentPage'
+import CareerConsultingPage from '@/pages/services/CareerConsultingPage'
+import AIAutomationPage from '@/pages/services/AIAutomationPage'
+
+export default function App() {
+  return (
+    <Router>
+      <ScrollToTop />
+      <CustomCursor />
+      <ScanLine />  
+      <div className="relative min-h-screen bg-obsidian noise-overlay">
+        <Navbar />
+        <Routes>
+          {/* Existing route — untouched */}
+          <Route path="/" element={<HomePage />} />
+
+          {/* ── NEW service page routes ───────────────── */}
+          <Route path="/services/web-development" element={<WebDevelopmentPage />} />
+          <Route path="/services/career-consulting" element={<CareerConsultingPage />} />
+          <Route path="/services/ai-automation" element={<AIAutomationPage />} />
+        </Routes>
+        <Footer />
+      </div>
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            background: '#13131f',
+            color: '#f0f0ff',
+            border: '1px solid #1e1e32',
+            fontFamily: 'DM Sans, sans-serif',
+          },
+        }}
+      />
+    </Router>
+  )
+}
