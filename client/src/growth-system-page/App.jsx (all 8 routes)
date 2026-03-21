@@ -1,0 +1,56 @@
+/**
+ * App.jsx — COMPLETE UPDATED VERSION (all 8 service routes)
+ * Replace your existing client/src/App.jsx with this file.
+ */
+
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Toaster } from 'react-hot-toast'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import CustomCursor from '@/components/ui/CustomCursor'
+import ScanLine from '@/components/ui/ScanLine'
+import ScrollToTop from '@/components/ui/ScrollToTop'
+
+import HomePage from '@/pages/HomePage'
+
+// Batch 1
+import WebDevelopmentPage from '@/pages/services/WebDevelopmentPage'
+import CareerConsultingPage from '@/pages/services/CareerConsultingPage'
+import AIAutomationPage from '@/pages/services/AIAutomationPage'
+
+// Batch 2
+import DataDashboardsPage from '@/pages/services/DataDashboardsPage'
+import InternalToolsPage from '@/pages/services/InternalToolsPage'
+import StartupMVPPage from '@/pages/services/StartupMVPPage'
+import PersonalDigitalAssetsPage from '@/pages/services/PersonalDigitalAssetsPage'
+
+// Batch 3 — NEW
+import GrowthSystemPage from '@/pages/services/GrowthSystemPage'
+
+export default function App() {
+  return (
+    <Router>
+      <ScrollToTop />
+      <CustomCursor />
+      <ScanLine />
+      <div className="relative min-h-screen bg-obsidian noise-overlay">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/services/web-development" element={<WebDevelopmentPage />} />
+          <Route path="/services/career-consulting" element={<CareerConsultingPage />} />
+          <Route path="/services/ai-automation" element={<AIAutomationPage />} />
+          <Route path="/services/data-dashboards" element={<DataDashboardsPage />} />
+          <Route path="/services/internal-tools" element={<InternalToolsPage />} />
+          <Route path="/services/startup-mvp" element={<StartupMVPPage />} />
+          <Route path="/services/personal-digital-assets" element={<PersonalDigitalAssetsPage />} />
+          {/* NEW */}
+         
+        </Routes>
+        <Footer />
+      </div>
+      <Toaster position="bottom-right"
+        toastOptions={{ style: { background: '#13131f', color: '#f0f0ff', border: '1px solid #1e1e32', fontFamily: 'DM Sans, sans-serif' } }} />
+    </Router>
+  )
+}

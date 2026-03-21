@@ -1,36 +1,55 @@
+
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Calendar, Mail, Send, CheckCircle } from 'lucide-react'
+import { ArrowRight, Calendar, Mail, Send, CheckCircle, AlertCircle } from 'lucide-react'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 
+// ── Must match server/models/Contact.js projectType enum exactly ──
 const projectTypes = [
-  'Web Development', 'Career Consulting', 'AI Automation',
-  'Full Studio Engagement', 'Strategy Session'
+  'Web Development',
+  'Career Consulting',
+  'AI Automation',
+  'Data Dashboards',
+  'Internal Tools',
+  'Startup MVP',
+  'Personal Digital Assets',
+  'Growth System',
+  'Full Studio Engagement',
+  'Strategy Session',
 ]
 
 export default function ContactSection() {
   const [form, setForm] = useState({
     name: '', email: '', company: '', projectType: '', message: ''
   })
-  const [loading, setLoading] = useState(false)
+  const [loading,   setLoading]   = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error,     setError]     = useState('')
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
+    if (error) setError('')
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setError('')
+
     try {
       await axios.post('/api/contact', form)
       setSubmitted(true)
       toast.success('Message received. We will be in touch shortly.')
-    } catch {
-      // Simulate success for demo
-      setSubmitted(true)
-      toast.success('Message received. We will be in touch shortly.')
+    } catch (err) {
+      // Show the actual server error message if available
+      const message =
+        err?.response?.data?.errors?.[0]?.msg ||   // express-validator error
+        err?.response?.data?.message ||             // general server error
+        'Something went wrong. Please try again or email us directly.'
+
+      setError(message)
+      toast.error('Submission failed.')
     } finally {
       setLoading(false)
     }
@@ -46,6 +65,7 @@ export default function ContactSection() {
 
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-20">
+
           {/* Left: CTA copy */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -67,10 +87,9 @@ export default function ContactSection() {
               support your goals.
             </p>
 
-            {/* Contact options */}
             <div className="space-y-4">
               <a
-                href="mailto:hello@rovyanstudio.io"
+                href="mailto:hello@chitrapulse.com"
                 className="flex items-center gap-4 p-5 glass-card-hover rounded-sm group"
               >
                 <div className="w-10 h-10 rounded-sm bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center flex-shrink-0">
@@ -78,7 +97,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-xs font-mono text-text-muted tracking-wider mb-1">EMAIL</p>
-                  <p className="text-text-primary font-medium">hello@rovyanstudio.io</p>
+                  <p className="text-text-primary font-medium">hello@chitrapulse.com</p>
                 </div>
                 <ArrowRight size={16} className="text-text-muted ml-auto group-hover:text-accent-cyan group-hover:translate-x-1 transition-all" />
               </a>
@@ -173,7 +192,7 @@ export default function ContactSection() {
                     required
                     className="w-full px-4 py-3 bg-surface border border-border rounded-sm text-text-primary text-sm focus:outline-none focus:border-accent-cyan/50 transition-colors font-body appearance-none"
                   >
-                    <option value="" className="text-text-muted">Select a service area</option>
+                    <option value="">Select a service area</option>
                     {projectTypes.map(pt => (
                       <option key={pt} value={pt}>{pt}</option>
                     ))}
@@ -192,6 +211,21 @@ export default function ContactSection() {
                     className="w-full px-4 py-3 bg-surface border border-border rounded-sm text-text-primary text-sm placeholder:text-text-muted focus:outline-none focus:border-accent-cyan/50 transition-colors font-body resize-none"
                   />
                 </div>
+
+                {/* Error banner */}
+                {error && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-start gap-3 p-4 rounded-sm"
+                    style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}
+                  >
+                    <AlertCircle size={15} className="flex-shrink-0 mt-0.5" style={{ color: '#ef4444' }} />
+                    <p className="text-xs font-mono leading-relaxed" style={{ color: '#ef4444' }}>
+                      {error}
+                    </p>
+                  </motion.div>
+                )}
 
                 <button
                   type="submit"

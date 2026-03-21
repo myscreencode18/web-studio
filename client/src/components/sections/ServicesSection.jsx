@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
-import { Globe, Briefcase, Bot, ArrowUpRight } from 'lucide-react'
+import { Globe, Briefcase, Bot,Rocket, ArrowUpRight } from 'lucide-react'
 import { useReveal } from '@/hooks/useReveal'
-
+import { Link } from 'react-router-dom';
 const services = [
   {
     icon: Globe,
@@ -18,22 +18,41 @@ const services = [
     ],
     accent: '#00e5ff',
     gradient: 'from-cyan-500/10 to-transparent',
+    link: '/services/web-development'
   },
+  // {
+  //   icon: Briefcase,
+  //   number: '02',
+  //   title: 'Career & Education\nConsulting',
+  //   description:
+  //     'Strategic guidance to help professionals navigate modern career paths and present their expertise effectively.',
+  //   items: [
+  //     'Strategic Career Roadmaps',
+  //     'ATS-Optimized Resumes',
+  //     'Professional Profile Optimization',
+  //     'Job Portal & Application Strategy',
+  //   ],
+  //   accent: '#7c3aed',
+  //   gradient: 'from-violet-500/10 to-transparent',
+  // },
+
   {
-    icon: Briefcase,
-    number: '02',
-    title: 'Career & Education\nConsulting',
-    description:
-      'Strategic guidance to help professionals navigate modern career paths and present their expertise effectively.',
-    items: [
-      'Strategic Career Roadmaps',
-      'ATS-Optimized Resumes',
-      'Professional Profile Optimization',
-      'Job Portal & Application Strategy',
-    ],
-    accent: '#7c3aed',
-    gradient: 'from-violet-500/10 to-transparent',
-  },
+  icon: Rocket, // make sure import kiya ho
+  number: '02',
+  title: 'Business Systems\n& Operations',
+  description:
+    'Build structured systems that streamline operations, improve efficiency, and give businesses complete control over their workflows.',
+  items: [
+    'Lead Management Systems',
+    'Booking & Scheduling Platforms',
+    'Internal Dashboards & Admin Panels',
+    'Workflow & Process Automation Systems',
+    'Business Analytics & Reporting',
+  ],
+  accent: '#7c3aed',
+  gradient: 'from-violet-500/10 to-transparent',
+  link: '/services/growth-system'
+},
   {
     icon: Bot,
     number: '03',
@@ -49,6 +68,7 @@ const services = [
     ],
     accent: '#4f46e5',
     gradient: 'from-indigo-500/10 to-transparent',
+     link: '/services/ai-automation'
   },
 ]
 
@@ -97,6 +117,7 @@ export default function ServicesSection() {
           {services.map((service, i) => {
             const Icon = service.icon
             return (
+              <Link to={service.link} key={service.number} className="group">
               <motion.div
                 key={service.number}
                 initial={{ opacity: 0, y: 40 }}
@@ -156,6 +177,7 @@ export default function ServicesSection() {
                   </button>
                 </div>
               </motion.div>
+              </Link>
             )
           })}
         </div>

@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
 import { Zap, Github, Linkedin, Mail, Twitter, ArrowUpRight, Orbit } from 'lucide-react'
-
+import { useNavigate } from 'react-router-dom';
 const footerLinks = {
   Services: [
-    { label: 'Web Development', href: '#services' },
-    { label: 'Career Consulting', href: '#services' },
-    { label: 'AI Automation', href: '#services' },
-    { label: 'AI Chatbots', href: '#services' },
+    { label: 'Web Development', link: '/services/web-development' },
+    { label: 'Business Systems', link: '/services/growth-system' },
+    { label: 'AI Automation', link: '/services/ai-automation' },
+    { label: 'AI Chatbots', link: '/services/ai-automation' },
   ],
   Company: [
     { label: 'About', href: '#about' },
@@ -17,19 +17,50 @@ const footerLinks = {
 }
 
 const socials = [
-  { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: Github, href: 'https://github.com', label: 'GitHub' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/rahul-gupta-65759b276/', label: 'LinkedIn' },
+  { icon: Github, href: 'https://github.com/myscreencode18', label: 'GitHub' },
   { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-  { icon: Mail, href: 'mailto:hello@rovyanstudio.io', label: 'Email' },
+  { icon: Mail, href: 'mailto:hello@chitrapulse.com', label: 'Email' },
 ]
 
 export default function Footer() {
-  const handleNavClick = (href) => {
-    if (href.startsWith('#')) {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+
+  const navigate = useNavigate()
+
+//   const handleNavClick = (link) => {
+//   if (link.startsWith('/#')) {
+//     // Hash link on same page
+//     const id = link.split('#')[1];
+//     document.querySelector(`#${id}`)?.scrollIntoView({ behavior: 'smooth' });
+//     navigate('/'); // navigate to home page first if needed
+//   } else {
+//     // Route link
+//     navigate(link);
+//     window.scrollTo({ top: 0, behavior: 'smooth' });
+//   }
+// };
+ const handleNavClick = (link, href) => {
+    if (link) {
+      // Route navigation
+      navigate(link)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else if (href && href.startsWith('#')) {
+      // Scroll to section on home page
+      const id = href.substring(1)
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        // If not on home page, navigate home first
+        navigate('/')
+        // Wait a tick for DOM to render, then scroll
+        setTimeout(() => {
+          const el2 = document.getElementById(id)
+          if (el2) el2.scrollIntoView({ behavior: 'smooth' })
+        }, 50)
+      }
     }
   }
-
   return (
     <footer className="relative border-t border-border/50 overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-accent-cyan/30 to-transparent" />
@@ -45,7 +76,7 @@ export default function Footer() {
                 <Orbit className="relative z-10 w-5 h-5 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <span className="font-heading font-bold text-lg text-text-primary tracking-tight">ROVYAN</span>
+                <span className="font-heading font-bold text-lg text-text-primary tracking-tight">CHITRAPULSE</span>
                 <span className="font-heading font-light text-lg text-accent-cyan ml-1 tracking-tight">STUDIO</span>
               </div>
             </div>
@@ -80,7 +111,7 @@ export default function Footer() {
                 {links.map((link) => (
                   <li key={link.label}>
                     <button
-                      onClick={() => handleNavClick(link.href)}
+                      onClick={() => handleNavClick(link.link, link.href)}
                       className="text-sm text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1 group"
                     >
                       {link.label}
