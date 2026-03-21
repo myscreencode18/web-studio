@@ -1,17 +1,4 @@
 
-/**
- * contactController.js  ← REPLACE server/controllers/contactController.js
- *
- * New functions added:
- *  - getStats()      → GET /api/contact/stats
- *  - updateStatus()  → PATCH /api/contact/:id/status
- *  - updateRead()    → PATCH /api/contact/:id/read
- *  - updateStarred() → PATCH /api/contact/:id/starred
- *
- * Existing functions unchanged:
- *  - submitContact() → POST /api/contact
- *  - getContacts()   → GET  /api/contact  (now requires adminAuth)
- */
 
 import Contact from '../models/Contact.js'
 import nodemailer from 'nodemailer'
@@ -45,38 +32,38 @@ export const submitContact = async (req, res) => {
       source: req.body.source || 'Website',
     })
 
-    const transporter = createTransporter()
-    if (transporter) {
-      const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to: process.env.EMAIL_USER,
-        subject: `[Nexus Studio] New Project Brief — ${projectType}`,
-        html: `
-          <div style="font-family: 'DM Sans', sans-serif; max-width: 600px; margin: 0 auto; background: #060608; color: #f0f0ff; padding: 40px; border: 1px solid #1e1e32;">
-            <h2 style="color: #00e5ff; font-family: 'Syne', sans-serif; margin-bottom: 8px;">New Project Brief</h2>
-            <p style="color: #9898b8; margin-top: 0;">Received ${new Date().toLocaleString()}</p>
-            <hr style="border-color: #1e1e32; margin: 24px 0;" />
-            <table style="width: 100%; border-collapse: collapse;">
-              ${[
-                ['Name', name],
-                ['Email', email],
-                ['Company', company || 'Not provided'],
-                ['Project Type', projectType],
-              ].map(([label, value]) => `
-                <tr>
-                  <td style="padding: 10px 0; color: #5a5a7a; font-size: 12px; font-family: monospace; text-transform: uppercase; letter-spacing: 2px; width: 140px; vertical-align: top;">${label}</td>
-                  <td style="padding: 10px 0; color: #f0f0ff;">${value}</td>
-                </tr>
-              `).join('')}
-            </table>
-            <hr style="border-color: #1e1e32; margin: 24px 0;" />
-            <p style="color: #5a5a7a; font-size: 12px; font-family: monospace; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">Project Brief</p>
-            <p style="color: #9898b8; line-height: 1.7;">${message}</p>
-          </div>
-        `,
-      }
-      await transporter.sendMail(mailOptions)
-    }
+    // const transporter = createTransporter()
+    // if (transporter) {
+    //   const mailOptions = {
+    //     from: process.env.EMAIL_USER,
+    //     to: process.env.EMAIL_USER,
+    //     subject: `[Nexus Studio] New Project Brief — ${projectType}`,
+    //     html: `
+    //       <div style="font-family: 'DM Sans', sans-serif; max-width: 600px; margin: 0 auto; background: #060608; color: #f0f0ff; padding: 40px; border: 1px solid #1e1e32;">
+    //         <h2 style="color: #00e5ff; font-family: 'Syne', sans-serif; margin-bottom: 8px;">New Project Brief</h2>
+    //         <p style="color: #9898b8; margin-top: 0;">Received ${new Date().toLocaleString()}</p>
+    //         <hr style="border-color: #1e1e32; margin: 24px 0;" />
+    //         <table style="width: 100%; border-collapse: collapse;">
+    //           ${[
+    //             ['Name', name],
+    //             ['Email', email],
+    //             ['Company', company || 'Not provided'],
+    //             ['Project Type', projectType],
+    //           ].map(([label, value]) => `
+    //             <tr>
+    //               <td style="padding: 10px 0; color: #5a5a7a; font-size: 12px; font-family: monospace; text-transform: uppercase; letter-spacing: 2px; width: 140px; vertical-align: top;">${label}</td>
+    //               <td style="padding: 10px 0; color: #f0f0ff;">${value}</td>
+    //             </tr>
+    //           `).join('')}
+    //         </table>
+    //         <hr style="border-color: #1e1e32; margin: 24px 0;" />
+    //         <p style="color: #5a5a7a; font-size: 12px; font-family: monospace; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">Project Brief</p>
+    //         <p style="color: #9898b8; line-height: 1.7;">${message}</p>
+    //       </div>
+    //     `,
+    //   }
+    //   await transporter.sendMail(mailOptions)
+    // }
 
     res.status(201).json({
       success: true,
