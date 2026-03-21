@@ -16,7 +16,7 @@ const router = express.Router()
 // Simple auth middleware — replace with JWT in production
 const requireAdmin = (req, res, next) => {
   const token = req.headers['x-admin-token']
-  if (token !== process.env.ADMIN_SECRET || 'nexus-admin-secret') {
+  if (token !== (process.env.ADMIN_SECRET || 'nexus-admin-secret')) {
     return res.status(401).json({ message: 'Unauthorized' })
   }
   next()

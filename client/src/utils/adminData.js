@@ -4,10 +4,18 @@ import axios from 'axios'
 
 
 export const adminApi = axios.create({
-  baseURL: '/api',
-  headers: {
-    'x-admin-token': import.meta.env.VITE_ADMIN_SECRET || 'nexus-admin-secret-change-in-production',
-  },
+  baseURL:`${import.meta.env.VITE_API_URL}/api`,
+})
+
+// 🔥 INTERCEPTOR ADD
+adminApi.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+
+  return config
 })
 
 // ── UI Config  ─────────────────────────────

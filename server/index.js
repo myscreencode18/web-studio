@@ -6,7 +6,7 @@ import morgan from 'morgan'
 import dotenv from 'dotenv'
 import { connectDB } from './config/db.js'
 import contactRoutes from './routes/contact.js'
-
+import authRoutes from './routes/auth.js'
 dotenv.config()
 
 const app = express()
@@ -48,7 +48,7 @@ connectDB()
 
 // ── Routes ─────────────────────────────────────────────────────────
 app.use('/api/contact', contactRoutes)
-
+app.use('/api/auth', authRoutes)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() })
 })
