@@ -15,11 +15,31 @@ const PORT = process.env.PORT || 5000
 // ── Middleware ─────────────────────────────────────────────────────
 app.use(helmet())
 app.use(morgan('dev'))
+// app.use(cors({
+//   origin: process.env.CLIENT_URL || 'http://localhost:3000',
+//   methods: ['GET', 'POST', 'PATCH'],   // ← PATCH added
+//   credentials: true,
+// }))
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://web-studio-xi.vercel.app',
+  'https://chitrapulse.com',
+  'https://www.chitrapulse.com'
+]
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
-  methods: ['GET', 'POST', 'PATCH'],   // ← PATCH added
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true)
+    } else {
+      callback(new Error('Not allowed by CORS'))
+    }
+  },
+  methods: ['GET', 'POST', 'PATCH'],
   credentials: true,
 }))
+
 app.use(express.json({ limit: '10kb' }))
 app.use(express.urlencoded({ extended: true }))
 
