@@ -38,7 +38,7 @@ export default function ContactSection() {
     setError('')
 
     try {
-      await axios.post('/api/contact', form)
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/contact`, form)
       setSubmitted(true)
       toast.success('Message received. We will be in touch shortly.')
     } catch (err) {
