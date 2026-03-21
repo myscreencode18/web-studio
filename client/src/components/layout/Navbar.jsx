@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Menu, X, Zap, Globe, Briefcase, Bot, BarChart3,
+  Menu, X, Zap, Globe, Briefcase, Infinity, Bot, BarChart3,
   Settings, Rocket, User, TrendingUp, ChevronDown,
 } from 'lucide-react'
 import { useNavigate, useLocation } from 'react-router-dom'
@@ -140,7 +140,8 @@ export default function Navbar() {
             <div className="relative w-9 h-9 flex items-center justify-center">
               <div className="absolute inset-0 bg-gradient-to-br from-accent-indigo to-accent-violet rounded-sm opacity-80 group-hover:opacity-100 transition-opacity" />
               <div className="absolute inset-0 bg-gradient-to-br from-accent-indigo to-accent-violet rounded-sm blur-md opacity-40 group-hover:opacity-70 transition-opacity" />
-              <Zap className="relative z-10 w-5 h-5 text-white" strokeWidth={2.5} />
+              <Infinity className="relative z-10 w-5 h-5 text-white" strokeWidth={2.5} />
+              {/* <img src="/logo2.png" alt="Logo" className="relative z-10 w-lg h-52 object-contain" /> */}
             </div>
             <div>
               <span className="font-heading font-bold text-lg text-text-primary tracking-tight">CHITRA</span>

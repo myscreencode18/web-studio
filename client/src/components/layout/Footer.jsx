@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Zap, Github, Linkedin, Mail, Twitter, ArrowUpRight, Orbit } from 'lucide-react'
+import { Zap, Github, Linkedin, Mail, Twitter,Infinity, ArrowUpRight, Orbit } from 'lucide-react'
 import { useNavigate } from 'react-router-dom';
 const footerLinks = {
   Services: [
@@ -73,7 +73,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-6">
               <div className="relative w-9 h-9 flex items-center justify-center">
                 <div className="absolute inset-0 bg-gradient-to-br from-accent-indigo to-accent-violet rounded-sm opacity-80" />
-                <Orbit className="relative z-10 w-5 h-5 text-white" strokeWidth={2.5} />
+                <Infinity className="relative z-10 w-5 h-5 text-white" strokeWidth={2.5} />
               </div>
               <div>
                 <span className="font-heading font-bold text-lg text-text-primary tracking-tight">CHITRAPULSE</span>
