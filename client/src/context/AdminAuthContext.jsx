@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import axios from 'axios'
 const AdminAuthContext = createContext(null)
-
+const SESSION_KEY = 'nexus_admin_session'
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
 export function AdminAuthProvider({ children }) {
@@ -11,7 +11,7 @@ export function AdminAuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const token = sessionStorage.getItem(SESSION_KEY)
+    const token = localStorage.getItem('token')
     if (token) setIsAuthenticated(true)
     setLoading(false)
   }, [])
