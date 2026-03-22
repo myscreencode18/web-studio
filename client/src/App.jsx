@@ -105,14 +105,14 @@ export default function App() {
 
           {/* Protected Admin */}
           <Route
-            path="/dndadmin/*"
+            path="/admin/*"
             element={
               <AdminProtectedRoute>
                 <AdminLayout />
               </AdminProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/dndadmin/dashboard" replace />} />
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<AdminOverviewPage />} />
             <Route path="leads" element={<AdminLeadsPage />} />
             <Route path="messages" element={<AdminMessagesPage />} />
@@ -121,7 +121,7 @@ export default function App() {
           </Route>
 
  {/* Login */}
-          <Route path="/dndadmin/login" element={<AdminLoginPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
 
           {/* ── 404 Fallback ───────────────────────── */}
           <Route path="*" element={<NotFoundPage />} />
