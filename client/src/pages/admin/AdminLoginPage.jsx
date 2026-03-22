@@ -196,9 +196,9 @@ export default function AdminLoginPage() {
             </form>
 
             {/* Hint */}
-            <p className="text-center text-xs font-mono text-text-muted mt-6 tracking-wider">
+            {/* <p className="text-center text-xs font-mono text-text-muted mt-6 tracking-wider">
               Demo: admin / nexus@2025
-            </p>
+            </p> */}
           </div>
         </motion.div>
 

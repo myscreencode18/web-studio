@@ -127,7 +127,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs font-mono text-text-muted">
-            © {new Date().getFullYear()} Rovyan Studio. All rights reserved.
+            © {new Date().getFullYear()} ChitraPulse Studio. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-pulse" />
