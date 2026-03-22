@@ -28,7 +28,7 @@ export default function AdminLoginPage() {
     if (ok) {
       navigate('/admin/dashboard')
     } else {
-      setError('Invalid credentials. Try admin / nexus@2025')
+      setError('Invalid credentials.')
       setShake(true)
       setTimeout(() => setShake(false), 500)
     }
