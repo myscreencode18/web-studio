@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
                 <Zap className="relative z-10 w-5 h-5 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <span className="font-heading font-bold text-lg text-text-primary tracking-tight">NEXUS</span>
+                <span className="font-heading font-bold text-lg text-text-primary tracking-tight">CHITRAPULSE</span>
                 <span className="font-heading font-light text-lg text-accent-cyan ml-1">STUDIO</span>
                 <span className="block font-mono text-xs text-text-muted tracking-[0.2em]">ADMIN CONSOLE</span>
               </div>
